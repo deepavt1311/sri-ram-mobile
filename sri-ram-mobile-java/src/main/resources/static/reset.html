@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New password — Sri Ram Mobile</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fa/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img class="shoplogo" src="logo.png" alt="">Sri Ram Mobile</a>
+  <nav><a href="index.html">All</a><a href="auth.html" id="authlink">Login</a><a href="cart.html">Cart (<span id="count">0</span>)</a></nav>
+</header>
+<main>
+<h1>Set a new password</h1>
+<form id="newpass">
+  <input name="password" type="password" placeholder="New password (8+ characters)" minlength="8" required autocomplete="new-password">
+  <button>Save password</button>
+</form>
+<p id="msg"></p>
+</main>
+<script src="common.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

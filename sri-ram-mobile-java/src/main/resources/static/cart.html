@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart — Sri Ram Mobile</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fa/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+<main>
+<h1>Your cart</h1>
+<div id="cart"></div>
+<form id="checkout" hidden>
+  <input name="name" placeholder="Your name" required>
+  <input name="phone" placeholder="Mobile number" pattern="[0-9]{10}" title="10 digit number" required>
+  <textarea name="address" placeholder="Delivery address" required></textarea>
+  <select name="pay"><option>Cash on Delivery</option><option>UPI</option></select>
+  <button>Place order</button>
+</form>
+<p id="msg"></p>
+</main>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

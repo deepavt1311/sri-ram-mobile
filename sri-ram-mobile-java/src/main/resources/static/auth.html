@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Sri Ram Mobile</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fa/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+<main>
+<h1>User login</h1>
+<form id="login">
+  <input name="email" type="email" placeholder="User ID (your email)" required autocomplete="username">
+  <input name="password" type="password" placeholder="Password" minlength="8" required autocomplete="current-password">
+  <button value="login">Login</button>
+  <button value="signup" class="alt">Create account</button>
+  <button type="button" id="forgot" class="link">Forgot password?</button>
+</form>
+<p id="msg"></p>
+</main>
+<script src="common.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

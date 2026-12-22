@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Sri Ram Mobile</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="fa/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+<main>
+<h1>Admin Dashboard</h1>
+<form id="login" hidden>
+  <input name="email" type="email" placeholder="Admin email" required autocomplete="username">
+  <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+  <button>Admin login</button>
+  <button type="button" id="forgot" class="link">Forgot password?</button>
+</form>
+<p id="msg"></p>
+<div id="panel" hidden>
+<div class="tabs" id="tabs">
+  <button data-tab="overview" class="on">Overview</button><button data-tab="orders">Orders</button>
+  <button data-tab="stock">Products &amp; Stock</button><button data-tab="slides">Slides</button>
+  <button data-tab="logo">Logo</button><button data-tab="wa">WhatsApp</button>
+  <button id="logout" class="alt">Logout</button>
+</div>
+<section data-panel="overview">
+  <div id="stats" class="grid"></div>
+  <div class="grid wide"><article><h3>Best selling products</h3><div id="best"></div></article>
+  <article><h3>Needs restocking</h3><div id="restock"></div></article></div>
+  <article><h3>Recent orders</h3><div id="recent"></div></article>
+</section>
+<section data-panel="orders" hidden><div id="orders"></div></section>
+<section data-panel="stock" hidden>
+  <form id="product">
+    <h3>Add / edit product</h3>
+    <input type="hidden" name="id">
+    <input name="name" placeholder="Product name" required>
+    <input name="brand" placeholder="Brand (Samsung, Apple...)" required>
+    <input name="category" placeholder="Category (Mobiles, Chargers...)" required>
+    <input name="price" type="number" min="1" placeholder="Price in ₹" required>
+    <input name="stock" type="number" min="0" step="1" placeholder="Quantity in stock" required>
+    <input name="mrp" type="number" min="1" placeholder="MRP in ₹ (optional, shows discount)">
+    <textarea name="description" maxlength="2000" placeholder="Description"></textarea>
+    <label>Photo <input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <label><input name="active" type="checkbox" checked> Visible in shop</label>
+    <button>Save product</button><button type="reset" class="alt">Clear</button>
+  </form>
+  <div class="scroll"><table><thead><tr><th>Product</th><th>Price</th><th>In stock</th><th>Sold</th><th>Status</th><th></th></tr></thead><tbody id="plist"></tbody></table></div>
+</section>
+<section data-panel="slides" hidden>
+  <form id="slideform">
+    <input name="title" placeholder="Slide title">
+    <label>Video or image <input name="file" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/webp" required></label>
+    <button>Upload slide</button>
+  </form>
+  <div id="slist"></div>
+</section>
+<section data-panel="logo" hidden>
+  <form id="logoform"><img class="shoplogo big" src="logo.png" alt="Current logo">
+    <input name="logo" type="file" accept="image/png,image/jpeg,image/webp" required><button>Add / change logo</button><button type="button" id="removelogo" class="alt">Remove logo</button></form>
+</section>
+<section data-panel="wa" hidden>
+  <form id="waform"><input name="whatsapp" placeholder="91 followed by the 10 digit number" pattern="91[0-9]{10}" required><button>Save WhatsApp number</button></form>
+</section>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
