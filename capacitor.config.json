@@ -1,0 +1,9 @@
+{
+  "appId": "com.sriram.mobile",
+  "appName": "Sri Ram Mobile",
+  "webDir": "sri-ram-mobile-java/src/main/resources/static",
+  "server": {
+    "url": "https://sri-ram-mobile.onrender.com",
+    "cleartext": false
+  }
+}

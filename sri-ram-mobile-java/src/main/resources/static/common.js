@@ -1,3 +1,7 @@
+window.API_BASE = window.location.hostname === "localhost" && window.location.protocol === "http:"
+    ? ""
+    : "https://sri-ram-mobile.onrender.com";
+
 const $ = (s) => document.querySelector(s);
 const money = (n) => "₹" + Number(n).toLocaleString("en-IN");
 // Escape all database text before putting it in the page.
@@ -6,7 +10,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 async function api(path, method = "GET", body) {
   const headers = { "X-Requested-With": "fetch" };
   if (body && !(body instanceof FormData)) { headers["Content-Type"] = "application/json"; body = JSON.stringify(body); }
-  const res = await fetch("/api/" + path, { method, headers, body });
+  const res = await fetch(window.API_BASE + "/api/" + path, { method, headers, body, credentials: "include" });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) { say(data.error || "Something went wrong"); throw new Error(data.error); }
   return data;
@@ -24,7 +28,7 @@ $("header").innerHTML = `
     <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="count"></span></a>
   </nav>`;
 document.body.insertAdjacentHTML("beforeend",
-  `<a id="wa" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>`);
+    `<a id="wa" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>`);
 $("#wa").onclick = (e) => {
   if (!shop.whatsapp) { e.preventDefault(); alert("The shop's WhatsApp number is not set yet."); }
 };
